@@ -29,6 +29,24 @@ Standards-Version: 4.1.1
 Homepage: http://www.nvidia.com
 XS-Autobuild: yes
 
+Package: nvidia-driver-open
+Architecture: amd64 arm64
+Provides:
+ nvidia-driver-580-open,
+ nvidia-driver-595,
+ nvidia-driver-595-open,
+Breaks:
+ nvidia-driver-580-open (<< ${binary:Version}),
+ nvidia-driver-595 (<< ${binary:Version}),
+ nvidia-driver-595-open (<< ${binary:Version}),
+Replaces:
+ nvidia-driver-580-open (<< ${binary:Version}),
+ nvidia-driver-595 (<< ${binary:Version}),
+ nvidia-driver-595-open (<< ${binary:Version}),
+Depends: nvidia-driver-#FLAVOUR#
+Description: Latest NVIDIA open driver metapackage
+Multi-Arch: foreign
+
 Package: nvidia-driver-#FLAVOUR#
 Architecture: amd64 arm64
 Depends:
@@ -258,7 +276,7 @@ Description: NVIDIA OpenGL/GLX/EGL/GLES GLVND libraries and Vulkan ICD
  Vulkan ICD.
 
 Package: libnvidia-common-#FLAVOUR#
-Architecture: i386 amd64 arm64
+Architecture: amd64 arm64 i386
 Multi-Arch: foreign
 Conflicts: libnvidia-common
 Replaces: libnvidia-common
@@ -389,70 +407,189 @@ Description: NVENC Video Encoding runtime library
  .
  This package contains the nvidia-encode runtime library.
 
-Package: nvidia-driver-#FLAVOUR#-open
-Architecture: amd64 arm64
-Depends: nvidia-driver-#FLAVOUR#
-Multi-Arch: foreign
-Description: Transitional package for nvidia-driver-#FLAVOUR#
- The open driver is the only driver in this release and therefore this
- metapackage will install nvidia-driver-#FLAVOUR# instead.
+# 595 transitional packaging
 
-Package: nvidia-kernel-source-#FLAVOUR#-open
+Package: nvidia-driver-595
+Architecture: amd64 arm64
+Depends: nvidia-driver-open
+Multi-Arch: foreign
+Description: Transitional package for nvidia-driver-open
+
+Package: nvidia-kernel-source-595
 Architecture: amd64 arm64
 Depends: nvidia-kernel-source-#FLAVOUR#
 Multi-Arch: foreign
 Description: Transitional package for nvidia-kernel-source-#FLAVOUR#
- The open driver is the only driver in this release and therefore this
- metapackage will install nvidia-kernel-source-#FLAVOUR# instead.
 
-Package: nvidia-dkms-#FLAVOUR#-open
+Package: nvidia-dkms-595
 Architecture: amd64 arm64
 Depends: nvidia-dkms-#FLAVOUR#
 Multi-Arch: foreign
 Description: Transitional package for nvidia-dkms-#FLAVOUR#
- The open driver is the only driver in this release and therefore this
- metapackage will install nvidia-dkms-#FLAVOUR# instead.
 
-Package: nvidia-headless-no-dkms-#FLAVOUR#-open
+Package: nvidia-utils-595
 Architecture: amd64 arm64
-Depends:
- nvidia-kernel-common-#FLAVOUR# (>= #DEBIAN_VERSION#),
- nvidia-kernel-source-#FLAVOUR#-open (= ${binary:Version}),
- libnvidia-compute-#FLAVOUR# (= ${binary:Version}),
- nvidia-compute-utils-#FLAVOUR# (= ${binary:Version}),
- libnvidia-cfg1-#FLAVOUR# (= ${binary:Version}),
- ${misc:Depends}, ${shlibs:Depends}
-Description: NVIDIA headless metapackage - no DKMS (open kernel module)
- This metapackage installs the NVIDIA driver and the libraries that enable
- parallel general purpose computation through CUDA and
- OpenCL. DKMS will not be installed, and, therefore, the kernel module
- will not be built.
- .
- Install this package if you do not need X11 or Wayland support, which is
- provided by the nvidia-driver-#FLAVOUR# metapackage.
+Depends: nvidia-utils-#FLAVOUR#
+Multi-Arch: foreign
+Description: Transitional package for nvidia-utils-#FLAVOUR#
 
-Package: nvidia-headless-#FLAVOUR#-open
+Package: libnvidia-compute-595
+Architecture: amd64 arm64 i386
+Depends: libnvidia-compute-#FLAVOUR#
+Multi-Arch: foreign
+Description: Transitional package for libnvidia-compute-#FLAVOUR#
+
+Package: nvidia-compute-utils-595
 Architecture: amd64 arm64
-Conflicts: nvidia-headless
-Provides: nvidia-headless
-Replaces: nvidia-headless
-Depends:
- nvidia-headless-no-dkms-#FLAVOUR#-open,
- nvidia-dkms-#FLAVOUR#-open,
- ${misc:Depends}, ${shlibs:Depends}
-Description: NVIDIA headless metapackage (open kernel module)
- This metapackage installs the NVIDIA driver and the libraries that enable
- parallel general purpose computation through CUDA and
- OpenCL.
- .
- Install this package if you do not need X11 or Wayland support, which is
- provided by the nvidia-driver-#FLAVOUR# metapackage.
+Depends: nvidia-compute-utils-#FLAVOUR#
+Multi-Arch: foreign
+Description: Transitional package for nvidia-compute-utils-#FLAVOUR#
+
+Package: nvidia-headless-no-dkms-595
+Architecture: amd64 arm64
+Depends: nvidia-headless-no-dkms-#FLAVOUR#
+Multi-Arch: foreign
+Description: Transitional package for nvidia-headless-no-dkms-#FLAVOUR#
+
+Package: nvidia-headless-595
+Architecture: amd64 arm64
+Depends: nvidia-headless-#FLAVOUR#
+Multi-Arch: foreign
+Description: Transitional package for nvidia-headless-#FLAVOUR#
+
+Package: nvidia-kernel-common-595
+Architecture: all
+Depends: nvidia-kernel-common-#FLAVOUR#
+Multi-Arch: foreign
+Description: Transitional package for nvidia-kernel-common-#FLAVOUR#
+
+Package: libnvidia-gl-595
+Architecture: amd64 arm64 i386
+Depends: libnvidia-driver-#FLAVOUR#
+Multi-Arch: foreign
+Description: Transitional package for libnvidia-driver-#FLAVOUR#
+
+Package: libnvidia-common-595
+Architecture: all
+Depends: libnvidia-common-#FLAVOUR#
+Multi-Arch: foreign
+Description: Transitional package for libnvidia-common-#FLAVOUR#
+
+Package: libnvidia-extra-595
+Architecture: amd64 arm64 i386
+Depends: libnvidia-extra-#FLAVOUR#
+Multi-Arch: foreign
+Description: Transitional package for libnvidia-extra-#FLAVOUR#
+
+Package: xserver-xorg-video-nvidia-595
+Architecture: amd64 arm64
+Depends: xserver-xorg-video-nvidia-#FLAVOUR#
+Multi-Arch: foreign
+Description: Transitional package for xserver-xorg-video-nvidia-#FLAVOUR#
+
+Package: libnvidia-cfg1-595
+Architecture: amd64 arm64
+Depends: libnvidia-cfg1-#FLAVOUR#
+Multi-Arch: foreign
+Description: Transitional package for libnvidia-cfg1-#FLAVOUR#
+
+Package: libnvidia-fbc1-595
+Architecture: amd64 arm64 i386
+Depends: libnvidia-fbc1-#FLAVOUR#
+Multi-Arch: foreign
+Description: Transitional package for libnvidia-fbc1-#FLAVOUR#
+
+Package: libnvidia-decode-595
+Architecture: amd64 arm64 i386
+Depends: libnvidia-decode-#FLAVOUR#
+Multi-Arch: foreign
+Description: Transitional package for libnvidia-decode-#FLAVOUR#
+
+Package: libnvidia-encode-595
+Architecture: amd64 arm64 i386
+Depends: libnvidia-encode-#FLAVOUR#
+Multi-Arch: foreign
+Description: Transitional package for libnvidia-encode-#FLAVOUR#
+
+# 595-open transitional packaging
+
+Package: nvidia-driver-595-open
+Architecture: amd64 arm64
+Depends: nvidia-driver-open
+Multi-Arch: foreign
+Description: Transitional package for nvidia-driver-open
+
+Package: nvidia-kernel-source-595-open
+Architecture: amd64 arm64
+Depends: nvidia-kernel-source-#FLAVOUR#
+Multi-Arch: foreign
+Description: Transitional package for nvidia-kernel-source-#FLAVOUR#
+
+Package: nvidia-dkms-595-open
+Architecture: amd64 arm64
+Depends: nvidia-dkms-#FLAVOUR#
+Multi-Arch: foreign
+Description: Transitional package for nvidia-dkms-#FLAVOUR#
+
+Package: nvidia-headless-no-dkms-595-open
+Architecture: amd64 arm64
+Depends: nvidia-headless-no-dkms-#FLAVOUR#
+Description: Transitional package for nvidia-headless-no-dkms-#FLAVOUR#
+
+Package: nvidia-headless-595-open
+Architecture: amd64 arm64
+Depends: nvidia-headless-#FLAVOUR#
+Description: Transitional package for nvidia-headless-#FLAVOUR#
+
+# 580-open transitional packaging
+
+Package: nvidia-driver-580-open
+Architecture: amd64 arm64
+Depends: nvidia-driver-open
+Multi-Arch: foreign
+Description: Transitional package for nvidia-driver-open
+ This is a transitional package for nvidia-driver-open, and can be
+ safely removed after the installation is complete.
+
+Package: nvidia-kernel-source-580-open
+Architecture: amd64 arm64
+Depends: nvidia-kernel-source-#FLAVOUR#
+Multi-Arch: foreign
+Description: Transitional package for nvidia-kernel-source-#FLAVOUR#
+ This is a transitional package for nvidia-kernel-source-#FLAVOUR#, and can be
+ safely removed after the installation is complete.
+
+Package: nvidia-dkms-580-open
+Architecture: amd64 arm64
+Depends: nvidia-dkms-#FLAVOUR#
+Multi-Arch: foreign
+Description: Transitional package for nvidia-dkms-#FLAVOUR#
+ This is a transitional package for nvidia-dkms-#FLAVOUR#, and can be
+ safely removed after the installation is complete.
+
+Package: nvidia-headless-no-dkms-580-open
+Architecture: amd64 arm64
+Depends: nvidia-dkms-#FLAVOUR#
+Multi-Arch: foreign
+Description: Transitional package for nvidia-headless-no-dkms-#FLAVOUR#
+ This is a transitional package for nvidia-headless-no-dkms-#FLAVOUR#, and can be
+ safely removed after the installation is complete.
+
+Package: nvidia-headless-580-open
+Architecture: amd64 arm64
+Depends: nvidia-dkms-#FLAVOUR#
+Multi-Arch: foreign
+Description: Transitional package for nvidia-headless-#FLAVOUR#
+ This is a transitional package for nvidia-headless-#FLAVOUR#, and can be
+ safely removed after the installation is complete.
+
+# 590 transitional packaging
 
 Package: nvidia-driver-590
 Architecture: amd64 arm64
 Section: non-free/oldlibs
 Multi-Arch: no
-Depends: nvidia-driver-595
+Depends: nvidia-driver-#FLAVOUR#
 Description: NVIDIA driver metapackage (transitional package)
  Transitional package for upgrades. This package can be safely removed.
 
@@ -460,7 +597,7 @@ Package: nvidia-kernel-source-590
 Architecture: amd64 arm64
 Section: non-free/oldlibs
 Multi-Arch: foreign
-Depends: nvidia-kernel-source-595
+Depends: nvidia-kernel-source-#FLAVOUR#
 Description: NVIDIA kernel source package (transitional package)
  Transitional package for upgrades. This package can be safely removed.
 
@@ -468,7 +605,7 @@ Package: nvidia-dkms-590
 Architecture: amd64 arm64
 Section: non-free/oldlibs
 Multi-Arch: foreign
-Depends: nvidia-dkms-595
+Depends: nvidia-dkms-#FLAVOUR#
 Description: NVIDIA DKMS package (transitional package)
  Transitional package for upgrades. This package can be safely removed.
 
@@ -476,7 +613,7 @@ Package: nvidia-utils-590
 Architecture: amd64 arm64
 Section: non-free/oldlibs
 Multi-Arch: no
-Depends: nvidia-utils-595
+Depends: nvidia-utils-#FLAVOUR#
 Description: NVIDIA driver support binaries (transitional package)
  Transitional package for upgrades. This package can be safely removed.
 
@@ -484,7 +621,7 @@ Package: libnvidia-compute-590
 Architecture: i386 amd64 arm64
 Section: non-free/oldlibs
 Multi-Arch: same
-Depends: libnvidia-compute-595
+Depends: libnvidia-compute-#FLAVOUR#
 Description: NVIDIA libcompute package (transitional package)
  Transitional package for upgrades. This package can be safely removed.
 
@@ -492,7 +629,7 @@ Package: nvidia-compute-utils-590
 Architecture: amd64 arm64
 Section: non-free/oldlibs
 Multi-Arch: no
-Depends: nvidia-compute-utils-595
+Depends: nvidia-compute-utils-#FLAVOUR#
 Description: NVIDIA compute utilities (transitional package)
  Transitional package for upgrades. This package can be safely removed.
 
@@ -500,7 +637,7 @@ Package: nvidia-headless-no-dkms-590
 Architecture: amd64 arm64
 Section: non-free/oldlibs
 Multi-Arch: no
-Depends: nvidia-headless-no-dkms-595
+Depends: nvidia-headless-no-dkms-#FLAVOUR#
 Description: NVIDIA headless metapackage - no DKMS (transitional package)
  Transitional package for upgrades. This package can be safely removed.
 
@@ -508,39 +645,31 @@ Package: nvidia-headless-590
 Architecture: amd64 arm64
 Section: non-free/oldlibs
 Multi-Arch: no
-Depends: nvidia-headless-595
+Depends: nvidia-headless-#FLAVOUR#
 Description: NVIDIA headless metapackage (transitional package)
  Transitional package for upgrades. This package can be safely removed.
 
 Package: nvidia-kernel-common-590
-Architecture: amd64 arm64
+Architecture: all
 Section: non-free/oldlibs
 Multi-Arch: no
-Depends: nvidia-kernel-common-595
+Depends: nvidia-kernel-common-#FLAVOUR#
 Description: Shared files used with the kernel module (transitional package)
- Transitional package for upgrades. This package can be safely removed.
-
-Package: nvidia-firmware-590-#VERSION#
-Architecture: amd64 arm64
-Section: non-free/oldlibs
-Multi-Arch: no
-Depends: nvidia-firmware-#FLAVOUR#-#VERSION#
-Description: Firmware files used by the kernel module (transitional package)
  Transitional package for upgrades. This package can be safely removed.
 
 Package: libnvidia-gl-590
 Architecture: i386 amd64 arm64
 Section: non-free/oldlibs
 Multi-Arch: same
-Depends: libnvidia-gl-595
+Depends: libnvidia-gl-#FLAVOUR#
 Description: NVIDIA OpenGL/GLX/EGL/GLES GLVND libraries and Vulkan ICD (transitional package)
  Transitional package for upgrades. This package can be safely removed.
 
 Package: libnvidia-common-590
-Architecture: i386 amd64 arm64
+Architecture: all
 Section: non-free/oldlibs
 Multi-Arch: foreign
-Depends: libnvidia-common-595
+Depends: libnvidia-common-#FLAVOUR#
 Description: Shared files used by the NVIDIA libraries (transitional package)
  Transitional package for upgrades. This package can be safely removed.
 
@@ -548,7 +677,7 @@ Package: libnvidia-extra-590
 Architecture: i386 amd64 arm64
 Section: non-free/oldlibs
 Multi-Arch: same
-Depends: libnvidia-extra-595
+Depends: libnvidia-extra-#FLAVOUR#
 Description: Extra libraries for the NVIDIA driver (transitional package)
  Transitional package for upgrades. This package can be safely removed.
 
@@ -556,7 +685,7 @@ Package: xserver-xorg-video-nvidia-590
 Architecture: amd64 arm64
 Section: non-free/oldlibs
 Multi-Arch: no
-Depends: xserver-xorg-video-nvidia-595
+Depends: xserver-xorg-video-nvidia-#FLAVOUR#
 Description: NVIDIA binary Xorg driver (transitional package)
  Transitional package for upgrades. This package can be safely removed.
 
@@ -564,7 +693,7 @@ Package: libnvidia-cfg1-590
 Architecture: amd64 arm64
 Section: non-free/oldlibs
 Multi-Arch: same
-Depends: libnvidia-cfg1-595
+Depends: libnvidia-cfg1-#FLAVOUR#
 Description: NVIDIA binary OpenGL/GLX configuration library (transitional package)
  Transitional package for upgrades. This package can be safely removed.
 
@@ -572,7 +701,7 @@ Package: libnvidia-fbc1-590
 Architecture: i386 amd64 arm64
 Section: non-free/oldlibs
 Multi-Arch: same
-Depends: libnvidia-fbc1-595
+Depends: libnvidia-fbc1-#FLAVOUR#
 Description: NVIDIA OpenGL-based Framebuffer Capture runtime library (transitional package)
  Transitional package for upgrades. This package can be safely removed.
 
@@ -580,7 +709,7 @@ Package: libnvidia-decode-590
 Architecture: i386 amd64 arm64
 Section: non-free/oldlibs
 Multi-Arch: same
-Depends: libnvidia-decode-595
+Depends: libnvidia-decode-#FLAVOUR#
 Description: NVIDIA Video Decoding runtime libraries (transitional package)
  Transitional package for upgrades. This package can be safely removed.
 
@@ -588,7 +717,7 @@ Package: libnvidia-encode-590
 Architecture: i386 amd64 arm64
 Section: non-free/oldlibs
 Multi-Arch: same
-Depends: libnvidia-encode-595
+Depends: libnvidia-encode-#FLAVOUR#
 Description: NVENC Video Encoding runtime library (transitional package)
  Transitional package for upgrades. This package can be safely removed.
 
@@ -596,7 +725,7 @@ Package: nvidia-driver-590-open
 Architecture: amd64 arm64
 Section: non-free/oldlibs
 Multi-Arch: no
-Depends: nvidia-driver-595-open
+Depends: nvidia-driver-#FLAVOUR#
 Description: NVIDIA driver (open kernel) metapackage (transitional package)
  Transitional package for upgrades. This package can be safely removed.
 
@@ -604,7 +733,7 @@ Package: nvidia-kernel-source-590-open
 Architecture: amd64 arm64
 Section: non-free/oldlibs
 Multi-Arch: foreign
-Depends: nvidia-kernel-source-595-open
+Depends: nvidia-kernel-source-#FLAVOUR#
 Description: NVIDIA kernel source package (transitional package)
  Transitional package for upgrades. This package can be safely removed.
 
@@ -612,7 +741,7 @@ Package: nvidia-dkms-590-open
 Architecture: amd64 arm64
 Section: non-free/oldlibs
 Multi-Arch: foreign
-Depends: nvidia-dkms-595-open
+Depends: nvidia-dkms-#FLAVOUR#
 Description: NVIDIA DKMS package (open kernel module) (transitional package)
  Transitional package for upgrades. This package can be safely removed.
 
@@ -620,7 +749,7 @@ Package: nvidia-headless-no-dkms-590-open
 Architecture: amd64 arm64
 Section: non-free/oldlibs
 Multi-Arch: no
-Depends: nvidia-headless-no-dkms-595-open
+Depends: nvidia-headless-no-dkms-#FLAVOUR#
 Description: NVIDIA headless metapackage - no DKMS (open kernel module) (transitional package)
  Transitional package for upgrades. This package can be safely removed.
 
@@ -628,6 +757,6 @@ Package: nvidia-headless-590-open
 Architecture: amd64 arm64
 Section: non-free/oldlibs
 Multi-Arch: no
-Depends: nvidia-headless-595-open
+Depends: nvidia-headless-#FLAVOUR#
 Description: NVIDIA headless metapackage (open kernel module) (transitional package)
  Transitional package for upgrades. This package can be safely removed.

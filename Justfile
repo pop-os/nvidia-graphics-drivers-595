@@ -1,12 +1,12 @@
-version := '595.104.02'
+version := '620.85.02'
 
 help:
     just --list
 
 # Fetch amd64 and arm64 NVIDIA drivers and validate their checksums.
 update: clean \
-    (fetch 'aarch64' 'arm64' '3da7d2b66c0d32e7de0e9dd5b694c6182a16fb9dc6a2bfe689e3b59b5a48ee02') \
-    (fetch 'x86_64' 'amd64' 'e421c202e4c79f58c3c7f3161bbe71454ebb3d88936f88205a0e327cd04c59ca')
+    (fetch 'aarch64' 'arm64' '877d18c040c4a02246ef0a58df343dc606a3593adb9fc342bc49e6fd36f8bdf2') \
+    (fetch 'x86_64' 'amd64' '7e4d8a1e690ca3d4b9bd5650d19450b864ef970eb4d0a8b3a74dfcb84395e534')
 
 clean:
     mkdir -p amd64 arm64
