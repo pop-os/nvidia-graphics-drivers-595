@@ -1,3 +1,9 @@
+nvidia-graphics-drivers-620 (620.85.02-1pop1) noble; urgency=medium
+
+  * https://www.nvidia.com/en-us/drivers/details/289118/
+
+ -- Michael Murphy <michael@mmurphy.dev>  Thu, 10 Dec 2026 20:49:20 +0100
+
 nvidia-graphics-drivers-595 (595.104.02-1pop1) noble; urgency=medium
 
   * https://www.nvidia.com/en-us/drivers/details/279807/
